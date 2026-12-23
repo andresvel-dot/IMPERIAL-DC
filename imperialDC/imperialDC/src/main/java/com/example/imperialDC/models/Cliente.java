@@ -41,6 +41,4 @@ private String ciudad;
 private Pago pago;
 
 
-
-
 }
