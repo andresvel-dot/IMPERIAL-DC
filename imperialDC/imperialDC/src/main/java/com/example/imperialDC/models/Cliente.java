@@ -24,10 +24,13 @@ private UUID id;
 @Column (name = "nombre", nullable = false, unique = false, length = 80)
 private String nombre;
 
+@Column (name = "documento", nullable = false, unique = false, length = 10)
+private String documento;
+
 @Column (name = "correo", nullable = false, unique = true)
 private String correo;
 
-@Column (name = "contraseña", nullable = false, unique = false, length = 8)
+@Column (name = "contraseña", nullable = false, unique = true, length = 8)
 private String contrasenia_hash;
 
 @Column (name = "pais", nullable = false, unique = false)
