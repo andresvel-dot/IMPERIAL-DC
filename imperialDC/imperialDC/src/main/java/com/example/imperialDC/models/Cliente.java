@@ -1,8 +1,10 @@
 package com.example.imperialDC.models;
 
+import java.util.List;
 import java.util.UUID;
 
 import com.example.imperialDC.helpers.Pago;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -11,6 +13,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -43,5 +46,8 @@ private String ciudad;
 @Column (name = "metodo_pago", nullable = false, unique = false)
 private Pago pago;
 
+@OneToMany(mappedBy = "cliente")
+@JsonManagedReference (value = "cliente-pedido")
+private List<Pedido> pedido;
 
 }

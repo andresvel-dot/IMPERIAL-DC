@@ -1,12 +1,16 @@
 package com.example.imperialDC.models;
 
+import java.util.List;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -31,5 +35,10 @@ private Double precio;
 
 @Column (name = "garantia", nullable = false, unique = false)
 private String garantia;
+
+@ManyToMany
+@JsonBackReference 
+private List <Pedido> pedido;
+
 
 }

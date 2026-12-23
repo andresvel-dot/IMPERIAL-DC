@@ -1,6 +1,52 @@
 package com.example.imperialDC.models;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+import com.example.imperialDC.helpers.Estado;
+import com.example.imperialDC.helpers.Pago;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "pedidos")
 public class Pedido {
+
+@Id
+@GeneratedValue (strategy = GenerationType.UUID)
+private UUID id;
+
+@Column (name = "fecha", nullable = false,  unique = false)
+private LocalDateTime fecha;
+
+@Enumerated (EnumType.STRING)
+@Column (name = "estado", nullable = false, unique = false)
+private Estado estado;
+
+@Enumerated (EnumType.STRING)
+@Column (name = "pago", nullable = false, unique = false)
+private Pago pago;
+
+@ManyToOne
+@JoinColumn (name = "id_cliente")
+@JsonBackReference (value = "cliente-pedido")
+private Cliente cliente;
+
+@ManyToMany
+@JoinColumn (name = "id_producto")
+@JsonBackReference (value = "producto-pedido")
+private List <Producto> producto;
 
 
 }
