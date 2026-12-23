@@ -1,0 +1,40 @@
+package com.example.imperialDC.models;
+
+import java.util.UUID;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "clientes")
+public class Cliente {
+
+@Id
+@GeneratedValue (strategy = GenerationType.UUID)
+private UUID id;
+
+@Column (name = "nombre", nullable = false, unique = false, length = 80)
+private String nombre;
+
+@Column (name = "correo", nullable = false, unique = true)
+private String correo;
+
+@Column (name = "contraseña", nullable = false, unique = false, length = 8)
+private String contrasenia_hash;
+
+@Column (name = "pais", nullable = false, unique = false)
+private String pais;
+
+@Column (name = "ciudad", nullable = false, unique = false)
+private String ciudad;
+
+@Column (name = "metodo_pago", nullable = false, unique = false)
+private Double metodoPago;
+
+
+
+}
