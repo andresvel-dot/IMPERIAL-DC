@@ -2,8 +2,12 @@ package com.example.imperialDC.models;
 
 import java.util.UUID;
 
+import com.example.imperialDC.helpers.Pago;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -32,8 +36,10 @@ private String pais;
 @Column (name = "ciudad", nullable = false, unique = false)
 private String ciudad;
 
+@Enumerated (EnumType.STRING)
 @Column (name = "metodo_pago", nullable = false, unique = false)
-private Double metodoPago;
+private Pago pago;
+
 
 
 
