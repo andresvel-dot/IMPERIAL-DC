@@ -42,6 +42,9 @@ private String pais;
 @Column (name = "ciudad", nullable = false, unique = false)
 private String ciudad;
 
+@Column (name = "direccion", nullable = false, unique = false)
+private String direccion;
+
 @Enumerated (EnumType.STRING)
 @Column (name = "metodo_pago", nullable = false, unique = false)
 private Pago pago;
@@ -49,5 +52,7 @@ private Pago pago;
 @OneToMany(mappedBy = "cliente")
 @JsonManagedReference (value = "cliente-pedido")
 private List<Pedido> pedido;
+
+
 
 }

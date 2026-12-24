@@ -25,6 +25,9 @@ private UUID id;
 @Column (name = "nombre", nullable = false, unique = false)
 private String nombre;
 
+@Column (name = "marca", nullable = false, unique = false)
+private String marca;
+
 @Column (name = "descripcion", nullable = false, unique = false)
 private String descripcion;
 
