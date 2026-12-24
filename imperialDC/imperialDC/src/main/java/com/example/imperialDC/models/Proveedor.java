@@ -1,12 +1,16 @@
 package com.example.imperialDC.models;
 
+import java.util.List;
 import java.util.UUID;
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -28,5 +32,11 @@ private String correo;
 
 @Column (name = "contrasenia_hash", nullable = false, unique = true, length = 8)
 private String contrasenia_hash;
+
+@OneToMany (mappedBy = "proveedor")
+@JsonManagedReference (value = "proveedor-producto")
+private List<Producto> producto;
+
+
 
 }

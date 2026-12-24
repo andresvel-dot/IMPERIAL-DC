@@ -41,5 +41,10 @@ private String garantia;
 @JsonBackReference(value = "producto-pedido")
 private List<Pedido> pedido;
 
+@ManyToOne
+@JoinColumn (name = "id_proveedor")
+@JsonBackReference (value = "proveedor-producto")
+private Proveedor proveedor;
+
 
 }
