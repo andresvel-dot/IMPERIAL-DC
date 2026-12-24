@@ -6,6 +6,7 @@ import java.util.UUID;
 import com.example.imperialDC.helpers.Estado;
 import com.example.imperialDC.helpers.Pago;
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -15,6 +16,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -44,9 +46,13 @@ private Pago pago;
 private Cliente cliente;
 
 @ManyToMany
-@JoinColumn (name = "id_producto")
-@JsonBackReference (value = "producto-pedido")
-private List <Producto> producto;
+@JoinTable(
+    name = "pedido_producto",
+    joinColumns = @JoinColumn(name = "id_pedido"),
+    inverseJoinColumns = @JoinColumn(name = "id_producto")
+)
+@JsonManagedReference(value = "producto-pedido")
+private List<Producto> producto;
 
 
 }

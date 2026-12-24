@@ -11,6 +11,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -36,9 +37,9 @@ private Double precio;
 @Column (name = "garantia", nullable = false, unique = false)
 private String garantia;
 
-@ManyToMany
-@JsonBackReference 
-private List <Pedido> pedido;
+@ManyToMany(mappedBy = "producto")
+@JsonBackReference(value = "producto-pedido")
+private List<Pedido> pedido;
 
 
 }
