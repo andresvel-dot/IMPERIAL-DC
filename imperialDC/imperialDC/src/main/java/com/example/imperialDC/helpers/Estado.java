@@ -2,7 +2,7 @@ package com.example.imperialDC.helpers;
 
 public enum Estado {
 
-  ACTIVO,
+  PAGADO,
   EN_ESPERA,
-  INACTIVO
+  SIN_PAGAR
 }

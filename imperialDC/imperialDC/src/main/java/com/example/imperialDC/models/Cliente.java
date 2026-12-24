@@ -3,7 +3,7 @@ package com.example.imperialDC.models;
 import java.util.List;
 import java.util.UUID;
 
-import com.example.imperialDC.helpers.Pago;
+import com.example.imperialDC.helpers.MetodoPago;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Column;
@@ -27,13 +27,13 @@ private UUID id;
 @Column (name = "nombre", nullable = false, unique = false, length = 80)
 private String nombre;
 
-@Column (name = "documento", nullable = false, unique = false, length = 10)
+@Column (name = "documento", nullable = false, unique = true, length = 10)
 private String documento;
 
 @Column (name = "correo", nullable = false, unique = true)
 private String correo;
 
-@Column (name = "contraseña", nullable = false, unique = true, length = 8)
+@Column (name = "contrasenia_hash", nullable = false, unique = false, length = 10)
 private String contrasenia_hash;
 
 @Column (name = "pais", nullable = false, unique = false)
@@ -47,7 +47,7 @@ private String direccion;
 
 @Enumerated (EnumType.STRING)
 @Column (name = "metodo_pago", nullable = false, unique = false)
-private Pago pago;
+private MetodoPago metodo_pago;
 
 @OneToMany(mappedBy = "cliente")
 @JsonManagedReference (value = "cliente-pedido")

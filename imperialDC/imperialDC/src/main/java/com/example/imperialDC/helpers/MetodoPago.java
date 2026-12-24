@@ -1,8 +1,9 @@
 package com.example.imperialDC.helpers;
 
-public enum Pago {
+public enum MetodoPago {
 
     TRANSFERENCIA,
-    EFECTIVO
+    EFECTIVO,
+    PENDIENTE
 
 }

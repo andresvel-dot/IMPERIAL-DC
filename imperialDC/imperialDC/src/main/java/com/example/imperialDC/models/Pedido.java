@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 import com.example.imperialDC.helpers.Estado;
-import com.example.imperialDC.helpers.Pago;
+import com.example.imperialDC.helpers.MetodoPago;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
@@ -37,8 +37,8 @@ private LocalDateTime fecha;
 private Estado estado;
 
 @Enumerated (EnumType.STRING)
-@Column (name = "pago", nullable = false, unique = false)
-private Pago pago;
+@Column (name = "metodo_pago", nullable = false, unique = false)
+private MetodoPago metodo_pago;
 
 @ManyToOne
 @JoinColumn (name = "id_cliente")
