@@ -54,5 +54,67 @@ private Cliente cliente;
 @JsonManagedReference(value = "producto-pedido")
 private List<Producto> producto;
 
+public Pedido() {
+}
+
+public Pedido(UUID id, LocalDateTime fecha, Estado estado, MetodoPago metodo_pago, Cliente cliente,
+        List<Producto> producto) {
+    this.id = id;
+    this.fecha = fecha;
+    this.estado = estado;
+    this.metodo_pago = metodo_pago;
+    this.cliente = cliente;
+    this.producto = producto;
+}
+
+public UUID getId() {
+    return id;
+}
+
+public void setId(UUID id) {
+    this.id = id;
+}
+
+public LocalDateTime getFecha() {
+    return fecha;
+}
+
+public void setFecha(LocalDateTime fecha) {
+    this.fecha = fecha;
+}
+
+public Estado getEstado() {
+    return estado;
+}
+
+public void setEstado(Estado estado) {
+    this.estado = estado;
+}
+
+public MetodoPago getMetodo_pago() {
+    return metodo_pago;
+}
+
+public void setMetodo_pago(MetodoPago metodo_pago) {
+    this.metodo_pago = metodo_pago;
+}
+
+public Cliente getCliente() {
+    return cliente;
+}
+
+public void setCliente(Cliente cliente) {
+    this.cliente = cliente;
+}
+
+public List<Producto> getProducto() {
+    return producto;
+}
+
+public void setProducto(List<Producto> producto) {
+    this.producto = producto;
+}
+
+
 
 }

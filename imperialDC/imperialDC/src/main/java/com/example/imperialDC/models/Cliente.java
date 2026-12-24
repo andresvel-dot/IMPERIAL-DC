@@ -53,6 +53,103 @@ private MetodoPago metodo_pago;
 @JsonManagedReference (value = "cliente-pedido")
 private List<Pedido> pedido;
 
+public Cliente() {
+}
+
+public Cliente(UUID id, String nombre, String documento, String correo, String contrasenia_hash, String pais,
+        String ciudad, String direccion, MetodoPago metodo_pago, List<Pedido> pedido) {
+    this.id = id;
+    this.nombre = nombre;
+    this.documento = documento;
+    this.correo = correo;
+    this.contrasenia_hash = contrasenia_hash;
+    this.pais = pais;
+    this.ciudad = ciudad;
+    this.direccion = direccion;
+    this.metodo_pago = metodo_pago;
+    this.pedido = pedido;
+}
+
+public UUID getId() {
+    return id;
+}
+
+public void setId(UUID id) {
+    this.id = id;
+}
+
+public String getNombre() {
+    return nombre;
+}
+
+public void setNombre(String nombre) {
+    this.nombre = nombre;
+}
+
+public String getDocumento() {
+    return documento;
+}
+
+public void setDocumento(String documento) {
+    this.documento = documento;
+}
+
+public String getCorreo() {
+    return correo;
+}
+
+public void setCorreo(String correo) {
+    this.correo = correo;
+}
+
+public String getContrasenia_hash() {
+    return contrasenia_hash;
+}
+
+public void setContrasenia_hash(String contrasenia_hash) {
+    this.contrasenia_hash = contrasenia_hash;
+}
+
+public String getPais() {
+    return pais;
+}
+
+public void setPais(String pais) {
+    this.pais = pais;
+}
+
+public String getCiudad() {
+    return ciudad;
+}
+
+public void setCiudad(String ciudad) {
+    this.ciudad = ciudad;
+}
+
+public String getDireccion() {
+    return direccion;
+}
+
+public void setDireccion(String direccion) {
+    this.direccion = direccion;
+}
+
+public MetodoPago getMetodo_pago() {
+    return metodo_pago;
+}
+
+public void setMetodo_pago(MetodoPago metodo_pago) {
+    this.metodo_pago = metodo_pago;
+}
+
+public List<Pedido> getPedido() {
+    return pedido;
+}
+
+public void setPedido(List<Pedido> pedido) {
+    this.pedido = pedido;
+}
+
 
 
 }

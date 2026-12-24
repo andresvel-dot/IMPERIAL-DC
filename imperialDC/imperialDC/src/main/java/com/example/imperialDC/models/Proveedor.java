@@ -37,6 +37,68 @@ private String contrasenia_hash;
 @JsonManagedReference (value = "proveedor-producto")
 private List<Producto> producto;
 
+public Proveedor() {
+}
+
+public Proveedor(UUID id, String nombre, String documento, String correo, String contrasenia_hash,
+        List<Producto> producto) {
+    this.id = id;
+    this.nombre = nombre;
+    this.documento = documento;
+    this.correo = correo;
+    this.contrasenia_hash = contrasenia_hash;
+    this.producto = producto;
+}
+
+public UUID getId() {
+    return id;
+}
+
+public void setId(UUID id) {
+    this.id = id;
+}
+
+public String getNombre() {
+    return nombre;
+}
+
+public void setNombre(String nombre) {
+    this.nombre = nombre;
+}
+
+public String getDocumento() {
+    return documento;
+}
+
+public void setDocumento(String documento) {
+    this.documento = documento;
+}
+
+public String getCorreo() {
+    return correo;
+}
+
+public void setCorreo(String correo) {
+    this.correo = correo;
+}
+
+public String getContrasenia_hash() {
+    return contrasenia_hash;
+}
+
+public void setContrasenia_hash(String contrasenia_hash) {
+    this.contrasenia_hash = contrasenia_hash;
+}
+
+public List<Producto> getProducto() {
+    return producto;
+}
+
+public void setProducto(List<Producto> producto) {
+    this.producto = producto;
+}
+
+
 
 
 }
